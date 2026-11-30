@@ -113,7 +113,7 @@ case class Data(
                  incomeTaxLiability: Option[BigDecimal],
                  incomeTaxDue: Option[BigDecimal],
                  nics: Option[Nics],
-                 studentLoanRepayments: Option[StudentLoanRepayments],
+                 studentLoanRepayments: Option[Seq[StudentLoanRepayments]],
                  taxDueOnAnnuityAndRoyaltyPayments: Option[BigDecimal],
                  taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits: Option[BigDecimal],
                  saUnderpaymentsCodedOut: Option[BigDecimal],
@@ -256,7 +256,7 @@ object StatePensionLumpSum {
   given format: OFormat[StatePensionLumpSum] = Json.format[StatePensionLumpSum]
 }
 
-case class Class2Nics(amount: Option[BigDecimal])
+case class Class2Nics(totalClass2NicsDue: BigDecimal)
 
 object Class2Nics {
   given format: OFormat[Class2Nics] = Json.format[Class2Nics]

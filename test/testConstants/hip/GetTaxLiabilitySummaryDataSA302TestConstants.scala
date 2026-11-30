@@ -27,11 +27,11 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
   val successModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
     metadata = Some(
       Metadata(
-        calculationId = "717f3a7a-db8e-11e9-8a34-2a2ae2dbcce4",
+        calculationId = "27-28",
         taxYear = 2027,
         calculationReason = CalculationReasonType.CustomerRequest,
         calculationTimestamp = "2026-09-15T09:35:15.094Z",
-        calculationType = CalculationType.DF,
+        calculationType = CalculationType.DECLARE_FINALISATION,
         taxRegime = TaxRegimeType.UK,
         uniqueTaxpayerReference = "1234567890"
       )
@@ -225,15 +225,17 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
             ),
             class2Nics = Some(
               Class2Nics(
-                amount = Some(BigDecimal(720.00))
+                totalClass2NicsDue = BigDecimal(720.00)
               )
             )
           )
         ),
         studentLoanRepayments = Some(
-          StudentLoanRepayments(
-            planType = PlanType.One,
-            amount = BigDecimal(5000.99)
+          Seq(
+            StudentLoanRepayments(
+              planType = PlanType.One,
+              amount = BigDecimal(5000.99)
+            )
           )
         ),
         taxDueOnAnnuityAndRoyaltyPayments = Some(BigDecimal(1200.00)),

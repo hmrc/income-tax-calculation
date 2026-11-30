@@ -19,10 +19,10 @@ package enums
 import play.api.libs.json.*
 
 enum CalculationType(val name: String):
-  case IF extends CalculationType("Intent to Finalise")
-  case DF extends CalculationType("Declare Finalisation")
-  case IA extends CalculationType("Intent to Amend")
-  case CA extends CalculationType("Confirm Amendment")
+  case INTENT_TO_FINALISE extends CalculationType("IF")
+  case DECLARE_FINALISATION extends CalculationType("DF")
+  case INTENT_TO_AMEND extends CalculationType(" IA")
+  case CONFIRM_AMENDMENT extends CalculationType("CA")
 
 object CalculationType:
   private val byString: Map[String, CalculationType] =
