@@ -16,13 +16,15 @@
 
 package services
 
+import cats.data.EitherT
 import config.AppConfig
-import connectors.hip.{HipCalculationLegacyListConnector, HipGetCalculationListConnector, HipGetCalculationsDataConnector}
+import connectors.hip.{HipCalculationLegacyListConnector, HipGetCalculationListConnector, HipGetCalculationsDataConnector, HipGetTaxLiabilitySummaryDataSA302Connector}
 import connectors.httpParsers.CalculationDetailsHttpParser.CalculationDetailResponse
 import connectors.httpParsers.hip.HipGetCalculationDetailsHttpParser.HipGetCalculationDetailsResponse
 import connectors.{CalculationDetailsConnectorLegacy, GetCalculationListConnector}
 import enums.*
 import models.calculation.CalcType.postFinalisationAllowedTypes
+import models.hip.taxLiabilitySummaryDataSA302.TaxLiabilitySummaryDataSA302Model
 import models.{CalculationListResponseModel, ErrorBodyModel, ErrorModel, GetCalculationListModel}
 import play.api.Logging
 import play.api.http.Status.*
@@ -30,7 +32,6 @@ import play.api.libs.json.{JsValue, Json}
 import service.CalculationResult
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.TaxYear
-import cats.data.EitherT
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -41,6 +42,7 @@ class GetCalculationDetailsService @Inject()(calculationDetailsConnectorLegacy: 
                                              calcListHipLegacyConnector: HipCalculationLegacyListConnector,
                                              hipGetCalculationsDataConnector: HipGetCalculationsDataConnector,
                                              hipGetCalculationListConnector: HipGetCalculationListConnector,
+                                             hipGetTaxLiabilitySummaryDataSA302Connector: HipGetTaxLiabilitySummaryDataSA302Connector,
                                              val appConfig: AppConfig)(implicit ec: ExecutionContext) extends Logging {
 
   private val taxYear2024: Int = TaxYear.taxYear2024
@@ -49,20 +51,6 @@ class GetCalculationDetailsService @Inject()(calculationDetailsConnectorLegacy: 
     getCalculationList(nino, Some(taxYear)).map {
       calculationList => CalculationListResponseModel(calculationList.map(_.updateCalcTypeAndCrystallisedIfReq()))
     }
-  }
-
-  def getCalculationDetails(
-                             nino: String,
-                             taxYearOption: Option[String],
-                             calculationRecord: Option[String]
-                           )(implicit hc: HeaderCarrier): CalculationResult[JsValue] = {
-
-    for {
-      calcList <- getCalculationList(nino, taxYearOption, calculationRecord)
-      optCalcRecord <- getCalculationRecord(nino, calcList, taxYearOption, calculationRecord)
-      optSubmissionChannel <- determineSubmissionChannel(optCalcRecord.flatMap(_.calculationTrigger))
-      calculationDetailsResponse <- getCalculationDetailsByCalcId(nino, optCalcRecord.map(_.calculationId), taxYearOption, optSubmissionChannel)
-    } yield calculationDetailsResponse
   }
 
   def getCalculationList(nino: String,
@@ -88,6 +76,20 @@ class GetCalculationDetailsService @Inject()(calculationDetailsConnectorLegacy: 
         logger.info(s"[GetCalculationDetailsService][getCalculationList] taxYear=$taxYearOption route=legacy")
         calcListHipLegacyConnector.calcList(nino, taxYearOption)
     }
+  }
+
+  def getCalculationDetails(
+                             nino: String,
+                             taxYearOption: Option[String],
+                             calculationRecord: Option[String]
+                           )(implicit hc: HeaderCarrier): CalculationResult[JsValue] = {
+
+    for {
+      calcList <- getCalculationList(nino, taxYearOption, calculationRecord)
+      optCalcRecord <- getCalculationRecord(nino, calcList, taxYearOption, calculationRecord)
+      optSubmissionChannel <- determineSubmissionChannel(optCalcRecord.flatMap(_.calculationTrigger))
+      calculationDetailsResponse <- getCalculationDetailsByCalcId(nino, optCalcRecord.map(_.calculationId), taxYearOption, optSubmissionChannel)
+    } yield calculationDetailsResponse
   }
 
   def determineSubmissionChannel(calculationTrigger: Option[CalculationTrigger]): CalculationResult[Option[SubmissionChannel]] = {
@@ -204,6 +206,50 @@ class GetCalculationDetailsService @Inject()(calculationDetailsConnectorLegacy: 
 
         case _ => Right(calcSummaryList.headOption)
       }
+    }
+  }
+
+  def getTaxLiabilitySummaryDataSA302Details(
+                                              taxYear: String,
+                                              nino: String,
+                                              maybeCalendarYear: Option[String]
+                                            )(implicit hc: HeaderCarrier): CalculationResult[TaxLiabilitySummaryDataSA302Model] = {
+
+    //    TODO where are we getting the calculationRecord or could we leave it as None ???
+    val calculationRecord = None
+
+    for {
+      calcList <- getCalculationList(nino, maybeCalendarYear, calculationRecord)
+      optCalcRecord <- getCalculationRecord(nino, calcList, maybeCalendarYear, calculationRecord)
+      taxLiabilitySummaryDataSA302Details <- getTaxLiabilitySummaryDataSA302DetailsData(taxYear, nino, optCalcRecord.map(_.calculationId))
+    } yield taxLiabilitySummaryDataSA302Details
+  }
+
+  private def getTaxLiabilitySummaryDataSA302DetailsData(
+                                                          taxYear: String,
+                                                          taxableEntityId: String,
+                                                          calculationId: Option[String])
+                                                        (implicit hc: HeaderCarrier): CalculationResult[TaxLiabilitySummaryDataSA302Model] = EitherT {
+    calculationId match {
+      case Some(calcId) =>
+        hipGetTaxLiabilitySummaryDataSA302Connector.getGetTaxLiabilitySummaryDataSA302(taxYear, taxableEntityId, calcId).map {
+          case Left(error) =>
+            logger.error(s"[GetCalculationDetailsService][getTaxLiabilitySummaryDataSA302DetailsData] - Error Response: $error")
+            Left(error)
+
+          case Right(model: TaxLiabilitySummaryDataSA302Model) =>
+            logger.info(s"[GetCalculationDetailsService][getTaxLiabilitySummaryDataSA302DetailsData] taxYear=$taxYear")
+            Right(model)
+        }
+      case _ =>
+        logger.error(s"[GetCalculationDetailsService][getTaxLiabilitySummaryDataSA302DetailsData] - CalculationId is missing")
+        Future(
+          Left(
+            ErrorModel(INTERNAL_SERVER_ERROR,
+              ErrorBodyModel(s"$INTERNAL_SERVER_ERROR", s"[GetCalculationDetailsService][getTaxLiabilitySummaryDataSA302DetailsData] - CalculationId is missing")
+            )
+          )
+        )
     }
   }
 }

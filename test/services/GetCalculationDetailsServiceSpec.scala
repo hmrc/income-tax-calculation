@@ -17,17 +17,20 @@
 package services
 
 import config.AppConfig
-import connectors.hip.{HipCalculationLegacyListConnector, HipGetCalculationListConnector, HipGetCalculationsDataConnector}
+import connectors.hip.{HipCalculationLegacyListConnector, HipGetCalculationListConnector, HipGetCalculationsDataConnector, HipGetTaxLiabilitySummaryDataSA302Connector}
 import connectors.httpParsers.CalculationDetailsHttpParser.CalculationDetailResponse
 import connectors.httpParsers.GetCalculationListHttpParser.HttpGetResult
 import connectors.httpParsers.hip.HipGetCalculationDetailsHttpParser.HipGetCalculationDetailsResponse
+import connectors.httpParsers.hip.HipGetTaxLiabilitySummaryDataSA302DetailsHttpParser.HipGetTaxLiabilitySummaryDataSA302DetailsResponse
 import connectors.{CalculationDetailsConnectorLegacy, GetCalculationListConnector}
+import models.hip.taxLiabilitySummaryDataSA302.TaxLiabilitySummaryDataSA302Model
 import models.{ErrorBodyModel, ErrorModel, GetCalculationListModel}
 import org.scalamock.handlers.{CallHandler3, CallHandler4}
 import play.api.http.Status.*
 import play.api.libs.json.Json
 import testConstants.GetCalculationDetailsConstants.{expectedResult2083WithCrystallised, expectedResult2083WithoutCrystallised, successModelFull}
 import testConstants.hip.GetCalculationDetailsTestConstants.successFullModelGetCalculationDetailsHip
+import testConstants.hip.GetTaxLiabilitySummaryDataSA302TestConstants.successTaxLiabilitySummaryDataSA302ModelFull
 import testUtils.TestSuite
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.TaxYear
@@ -41,10 +44,12 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
   val mockHipCalculationListConnectorLegacy: HipCalculationLegacyListConnector = mock[HipCalculationLegacyListConnector]
   val mockHipCalculationDetailsConnector: HipGetCalculationsDataConnector = mock[HipGetCalculationsDataConnector]
   val mockHipCalculationListConnector: HipGetCalculationListConnector = mock[HipGetCalculationListConnector]
+  val mockHipGetTaxLiabilitySummaryDataSA302Connector: HipGetTaxLiabilitySummaryDataSA302Connector = mock[HipGetTaxLiabilitySummaryDataSA302Connector]
 
   def service(appConfig: AppConfig = mockAppConfig) = new GetCalculationDetailsService(mockSingleCalculationConnectorLegacy,
     mockListCalculationConnector, mockHipCalculationListConnectorLegacy,
-    mockHipCalculationDetailsConnector, mockHipCalculationListConnector, appConfig)
+    mockHipCalculationDetailsConnector, mockHipCalculationListConnector,
+    mockHipGetTaxLiabilitySummaryDataSA302Connector, appConfig)
 
   val nino = "AA123456A"
   val taxYear: Option[String] = Some("2025")
@@ -232,6 +237,16 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
     (mockHipCalculationListConnectorLegacy.calcList(_: String, _: Option[String])(_: HeaderCarrier))
       .expects(*, *, *)
       .returning(Future.successful(Right(Seq.empty[GetCalculationListModel])))
+
+  def getTaxLiabilitySummaryDataSA302DetailsSuccess: CallHandler4[String, String, String, HeaderCarrier, Future[HipGetTaxLiabilitySummaryDataSA302DetailsResponse]] =
+    (mockHipGetTaxLiabilitySummaryDataSA302Connector.getGetTaxLiabilitySummaryDataSA302(_: String, _: String, _: String)(_: HeaderCarrier))
+      .expects(*, *, *, *)
+      .returning(Future.successful(Right(successTaxLiabilitySummaryDataSA302ModelFull)))
+
+  def getTaxLiabilitySummaryDataSA302DetailsFailure: CallHandler4[String, String, String, HeaderCarrier, Future[HipGetTaxLiabilitySummaryDataSA302DetailsResponse]] =
+    (mockHipGetTaxLiabilitySummaryDataSA302Connector.getGetTaxLiabilitySummaryDataSA302(_: String, _: String, _: String)(_: HeaderCarrier))
+      .expects(*, *, *, *)
+      .returning(Future.successful(Left(ErrorModel(INTERNAL_SERVER_ERROR, ErrorBodyModel("error", "error")))))
 
 
   ".getCalculationListResponse" should {
@@ -515,6 +530,31 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
 
         result mustBe Left(ErrorModel(400, ErrorBodyModel("INVALID_CALCULATION_RECORD", "The provided calculation record is invalid")))
       }
+    }
+  }
+
+  ".getTaxLiabilitySummaryDataSA302Details" should {
+
+    "return a Right when successful" in {
+      listCalculationDetailsSuccess2083
+
+      getTaxLiabilitySummaryDataSA302DetailsSuccess
+
+      val result: Either[ErrorModel, TaxLiabilitySummaryDataSA302Model] =
+        await(service().getTaxLiabilitySummaryDataSA302Details("26-27", "AB1234568", Some("2027")).value)
+
+      result mustBe Right(successTaxLiabilitySummaryDataSA302ModelFull)
+    }
+
+    "return a Left(ErrorModel) when calling get Tax Liability Summary Data SA302 Details returns a HIP error" in {
+      listCalculationDetailsSuccess2083
+
+      getTaxLiabilitySummaryDataSA302DetailsFailure
+
+      val result: Either[ErrorModel, TaxLiabilitySummaryDataSA302Model] =
+        await(service().getTaxLiabilitySummaryDataSA302Details("26-27", "NOT_EXIST", Some("2027")).value)
+
+      result mustBe Left(ErrorModel(INTERNAL_SERVER_ERROR, ErrorBodyModel("error", "error")))
     }
   }
 }

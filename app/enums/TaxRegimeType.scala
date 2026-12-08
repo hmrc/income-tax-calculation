@@ -30,10 +30,10 @@ object TaxRegimeType:
       case JsString(value) =>
         byString.get(value)
           .map(JsSuccess(_))
-          .getOrElse(JsError(s"Unknown PlanType: $value"))
+          .getOrElse(JsError(s"Unknown TaxRegimeType: $value"))
 
       case _ =>
-        JsError("planType must be a string")
+        JsError("taxRegimeType must be a string")
     }
 
   given writes: Writes[TaxRegimeType] =
