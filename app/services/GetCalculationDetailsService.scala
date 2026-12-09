@@ -215,8 +215,7 @@ class GetCalculationDetailsService @Inject()(calculationDetailsConnectorLegacy: 
                                               maybeCalendarYear: Option[String]
                                             )(implicit hc: HeaderCarrier): CalculationResult[TaxLiabilitySummaryDataSA302Model] = {
 
-    //    TODO where are we getting the calculationRecord or could we leave it as None ???
-    val calculationRecord = None
+    val calculationRecord = Some("LATEST")
 
     for {
       calcList <- getCalculationList(nino, maybeCalendarYear, calculationRecord)

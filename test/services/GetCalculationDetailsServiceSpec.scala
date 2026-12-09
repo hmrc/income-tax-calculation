@@ -45,12 +45,6 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
   val mockHipCalculationDetailsConnector: HipGetCalculationsDataConnector = mock[HipGetCalculationsDataConnector]
   val mockHipCalculationListConnector: HipGetCalculationListConnector = mock[HipGetCalculationListConnector]
   val mockHipGetTaxLiabilitySummaryDataSA302Connector: HipGetTaxLiabilitySummaryDataSA302Connector = mock[HipGetTaxLiabilitySummaryDataSA302Connector]
-
-  def service(appConfig: AppConfig = mockAppConfig) = new GetCalculationDetailsService(mockSingleCalculationConnectorLegacy,
-    mockListCalculationConnector, mockHipCalculationListConnectorLegacy,
-    mockHipCalculationDetailsConnector, mockHipCalculationListConnector,
-    mockHipGetTaxLiabilitySummaryDataSA302Connector, appConfig)
-
   val nino = "AA123456A"
   val taxYear: Option[String] = Some("2025")
   val taxYearLegacy = Some("2022")
@@ -62,6 +56,10 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
   val optionalTaxYear = false
   val calculationId = "041f7e4d-87b9-4d4a-a296-3cfbdf92f7e2"
 
+  def service(appConfig: AppConfig = mockAppConfig) = new GetCalculationDetailsService(mockSingleCalculationConnectorLegacy,
+    mockListCalculationConnector, mockHipCalculationListConnectorLegacy,
+    mockHipCalculationDetailsConnector, mockHipCalculationListConnector,
+    mockHipGetTaxLiabilitySummaryDataSA302Connector, appConfig)
 
   def getCalculationDetailsSuccessLegacy: CallHandler3[String, String, HeaderCarrier, Future[CalculationDetailResponse]] =
     (mockSingleCalculationConnectorLegacy.getCalculationDetails(_: String, _: String)(_: HeaderCarrier))
@@ -195,18 +193,18 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
       )
 
   def listCalculationDetailsSuccess5624: CallHandler3[String, String, HeaderCarrier, Future[HttpGetResult[Seq[GetCalculationListModel]]]] =
-      (mockHipCalculationListConnector.getCalculationList5624(_: String, _: String)(_: HeaderCarrier))
-        .expects(*, *, *)
-        .returning(
-          Future.successful(
-            Right(Seq(GetCalculationListModel(
-              calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
-              calculationTimestamp = "2019-03-17T09:22:59Z",
-              calculationType = "inYear",
-              calculationTrigger = None
-            )))
-          )
+    (mockHipCalculationListConnector.getCalculationList5624(_: String, _: String)(_: HeaderCarrier))
+      .expects(*, *, *)
+      .returning(
+        Future.successful(
+          Right(Seq(GetCalculationListModel(
+            calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
+            calculationTimestamp = "2019-03-17T09:22:59Z",
+            calculationType = "inYear",
+            calculationTrigger = None
+          )))
         )
+      )
 
   def listCalculationDetailsSuccessLegacy: CallHandler3[String, Option[String], HeaderCarrier, Future[HttpGetResult[Seq[GetCalculationListModel]]]] =
     (mockHipCalculationListConnectorLegacy.calcList(_: String, _: Option[String])(_: HeaderCarrier))
@@ -248,6 +246,19 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
       .expects(*, *, *, *)
       .returning(Future.successful(Left(ErrorModel(INTERNAL_SERVER_ERROR, ErrorBodyModel("error", "error")))))
 
+  def getTaxLiabilitySummaryDataSA302DetailsNotCalled: CallHandler4[String, String, String, HeaderCarrier, Future[HipGetTaxLiabilitySummaryDataSA302DetailsResponse]] =
+    (mockHipGetTaxLiabilitySummaryDataSA302Connector.getGetTaxLiabilitySummaryDataSA302(_: String, _: String, _: String)(_: HeaderCarrier))
+      .expects(*, *, *, *)
+      .never()
+
+  def listCalculationDetailsEmptySeq2083: CallHandler3[String, String, HeaderCarrier, Future[HttpGetResult[Seq[GetCalculationListModel]]]] =
+    (mockListCalculationConnector.getCalculationList2083(_: String, _: String)(_: HeaderCarrier))
+      .expects(*, *, *)
+      .returning(
+        Future.successful(
+          Right(Seq.empty)
+        )
+      )
 
   ".getCalculationListResponse" should {
     "return a Right with updated calcType when input calculationType is IY" in {
@@ -310,8 +321,6 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
     }
 
 
-
-
     "return a Right when successful for specific tax year for 25-26 onwards and no calculationRecord" in {
       getHipCalculationDetailsSuccess
 
@@ -362,7 +371,7 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
 
       val result = await(service().getCalculationDetails(nino, specificTaxYear, Some("PREVIOUS")).value)
 
-      result mustBe  Left(ErrorModel(204, ErrorBodyModel("NO_CONTENT", "No calculations found after filtering by outcome - processedList.isEmpty")))
+      result mustBe Left(ErrorModel(204, ErrorBodyModel("NO_CONTENT", "No calculations found after filtering by outcome - processedList.isEmpty")))
     }
 
   }
@@ -439,7 +448,7 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
     val calcListDFProcessed = calcListDF.copy(calculationOutcome = Some("PROCESSED"))
 
     "return a successful future response" when {
-      
+
       "the tax year is 22-23 or prior and there is a valid calculation with no outcome field" in {
 
         val calcList = Seq(calcListInYear, calcListCrystallised)
@@ -457,7 +466,7 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
 
         result mustBe Right(None)
       }
-      
+
       "calculationRecord is None and there is a valid calculation with no outcome field" in {
 
         val calcList = Seq(calcListIY)
@@ -555,6 +564,17 @@ class GetCalculationDetailsServiceSpec extends TestSuite {
         await(service().getTaxLiabilitySummaryDataSA302Details("26-27", "NOT_EXIST", Some("2027")).value)
 
       result mustBe Left(ErrorModel(INTERNAL_SERVER_ERROR, ErrorBodyModel("error", "error")))
+    }
+
+    "return a Left(ErrorModel) 'NO_CONTENT' when calling get Tax Liability Summary Data SA302 Details returns a 'no calculations found' from 'listCalculationDetails'" in {
+      listCalculationDetailsEmptySeq2083
+
+      getTaxLiabilitySummaryDataSA302DetailsNotCalled
+
+      val result: Either[ErrorModel, TaxLiabilitySummaryDataSA302Model] =
+        await(service().getTaxLiabilitySummaryDataSA302Details("26-27", "NOT_EXIST", Some("2027")).value)
+
+      result mustBe Left(ErrorModel(204, ErrorBodyModel("NO_CONTENT", "No calculations found after filtering by outcome - processedList.isEmpty")))
     }
   }
 }

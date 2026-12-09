@@ -27,7 +27,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
   val successTaxLiabilitySummaryDataSA302ModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
     metadata = Some(
       Metadata(
-        calculationId = "26-27",
+        calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
         taxYear = 2027,
         calculationReason = CalculationReasonType.CustomerRequest,
         calculationTimestamp = "2026-09-15T09:35:15.094Z",
