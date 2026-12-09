@@ -100,6 +100,7 @@ object HipGetCalculationDetailsConstants {
           studentLoanApportionedIncomeThreshold = 10,
           studentLoanRate = 10
         ))),
+        codedOutUnderpayments = None,
         employmentAndPensionsIncome = Some(EmploymentAndPensionsIncome(
           totalPayeEmploymentAndLumpSumIncome = Some(12456.23),
           totalOccupationalPensionIncome = Some(100),

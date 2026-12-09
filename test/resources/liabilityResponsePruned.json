@@ -102,6 +102,27 @@
         "studentLoanRate": 20
       }
     ],
+    "codedOutUnderpayments": {
+      "totalPayeUnderpayments": 5000.99,
+      "payeUnderpaymentsDetail": [
+        {
+          "amount": 5000.99,
+          "relatedTaxYear": "string",
+          "source": "customer"
+        }
+      ],
+      "totalSelfAssessmentUnderpayments": 5000.99,
+      "totalCollectedSelfAssessmentUnderpayments": 5000.99,
+      "totalUncollectedSelfAssessmentUnderpayments": 5000.99,
+      "selfAssessmentUnderpaymentsDetail": [
+        {
+          "amount": 5000.99,
+          "relatedTaxYear": "string",
+          "saAccountingSystem": "ETMP",
+          "source": "customer"
+        }
+      ]
+    },
     "employmentAndPensionsIncome": {
       "totalPayeEmploymentAndLumpSumIncome": 5000.99,
       "totalOccupationalPensionIncome": 5000.99,

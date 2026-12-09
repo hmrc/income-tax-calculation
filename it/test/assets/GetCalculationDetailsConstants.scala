@@ -86,6 +86,7 @@ object GetCalculationDetailsConstants {
           Some(12500),
           Some(20)
         ))),
+        codedOutUnderpayments = None,
         reliefs = Some(Reliefs(reliefsClaimed = Some(Seq(ReliefsClaimed(
           `type` = "vctSubscriptions",
           amountUsed = Some(5000.99)),
