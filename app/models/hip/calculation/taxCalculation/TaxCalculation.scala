@@ -21,6 +21,7 @@ import play.api.libs.json.{Json, OFormat}
 case class TaxCalculation(incomeTax: IncomeTax,
                           nics: Option[Nics] = None,
                           capitalGainsTax: Option[CapitalGainsTax] = None,
+                          debtCodedOut: Option[BigDecimal] = None,
                           totalStudentLoansRepaymentAmount: Option[BigDecimal] = None,
                           saUnderpaymentsCodedOut: Option[BigDecimal] = None,
                           totalAnnuityPaymentsTaxCharged: Option[BigDecimal] = None,
