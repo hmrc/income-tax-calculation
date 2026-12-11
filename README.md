@@ -33,6 +33,8 @@ This service runs on port: `localhost:9314`
 
 - **GET     /income-tax/view/calculations/liability/:nino/:calculationId** (IF Call) The IF call to retrieve calculation details for a particular Calculation ID
 
+- **GET     /income-tax/calculations-finalisation-summary/taxYear/:taxYear/taxableEntityId/:taxableEntityId** (HIP Call) The HIP call to retrieve the Tax Liability Summary Data for SA302 Mortgage Evidence
+
 - **GET     /income-tax/list-of-calculation-results/:nino?taxYear=:taxYear** (DES Call) Retrieves list of Calculation results for a particular user, either with or without a tax year
 
 - **GET     /registration/business-details/nino/:nino**  (DES Call) Retrieves the Business Details for a particular NINO. Used to obtain a list of Valid Tax Years that a user can submit against.

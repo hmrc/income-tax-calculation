@@ -18,7 +18,7 @@ package connectors.httpParsers.hip
 
 import models.{ErrorBodyModel, ErrorModel}
 import play.api.http.Status.*
-import testConstants.hip.GetTaxLiabilitySummaryDataSA302TestConstants.{successModelFull, successResponse}
+import testConstants.hip.GetTaxLiabilitySummaryDataSA302TestConstants.{successTaxLiabilitySummaryDataSA302ModelFull, successResponse}
 import testUtils.TestSuite
 import uk.gov.hmrc.http.HttpResponse
 
@@ -30,7 +30,7 @@ class HipGetTaxLiabilitySummaryDataSA302DetailsHttpParserSpec extends TestSuite 
     "return a tax liability summary data SA302 model" when {
       "HIP returns 200" in {
         parser.GetTaxLiabilitySummaryDataSA302DetailsHttpReads.read("GET", "url", successResponse) mustBe
-          Right(successModelFull)
+          Right(successTaxLiabilitySummaryDataSA302ModelFull)
       }
     }
 

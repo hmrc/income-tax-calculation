@@ -24,10 +24,10 @@ import uk.gov.hmrc.http.HttpResponse
 
 object GetTaxLiabilitySummaryDataSA302TestConstants {
 
-  val successModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
+  val successTaxLiabilitySummaryDataSA302ModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
     metadata = Some(
       Metadata(
-        calculationId = "27-28",
+        calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
         taxYear = 2027,
         calculationReason = CalculationReasonType.CustomerRequest,
         calculationTimestamp = "2026-09-15T09:35:15.094Z",
@@ -324,7 +324,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
   )
 
   val testTaxLiabilitySummaryDataSA302ModelJson: JsValue =
-    Json.toJson(successModelFull)
+    Json.toJson(successTaxLiabilitySummaryDataSA302ModelFull)
 
   val successResponse: HttpResponse = HttpResponse(status = Status.OK, json = testTaxLiabilitySummaryDataSA302ModelJson, headers = Map.empty)
   val badJson: HttpResponse = HttpResponse(status = Status.OK, json = Json.toJson("{}"), headers = Map.empty)

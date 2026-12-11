@@ -22,13 +22,13 @@ import models.hip.taxLiabilitySummaryDataSA302.TaxLiabilitySummaryDataSA302Model
 import play.api.Logging
 import play.api.libs.json.Json
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
-import services.GetTaxLiabilitySummaryDataSA302Service
+import services.GetCalculationDetailsService
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
-class CalculationsFinalisationSummaryController @Inject()(getTaxLiabilitySummaryDataSA302Service: GetTaxLiabilitySummaryDataSA302Service,
+class CalculationsFinalisationSummaryController @Inject()(getCalculationDetailsService: GetCalculationDetailsService,
                                                           cc: ControllerComponents,
                                                           authorisedAction: AuthorisedAction
                                            )(implicit ec: ExecutionContext) extends BackendController(cc) with Logging {
@@ -37,9 +37,9 @@ class CalculationsFinalisationSummaryController @Inject()(getTaxLiabilitySummary
     status == 499 || status == 502 || status == 503
   }
 
-  def getCalculationsFinalisationSummary(taxYear: String, taxableEntityId: String, calculationId: String): Action[AnyContent] =
+  def getCalculationsFinalisationSummary(taxYear: String, taxableEntityId: String): Action[AnyContent] = {
     authorisedAction.async { implicit user =>
-      getTaxLiabilitySummaryDataSA302Service.getTaxLiabilitySummaryDataSA302Details(taxYear, taxableEntityId, calculationId).value.map {
+      getCalculationDetailsService.getTaxLiabilitySummaryDataSA302Details(taxYear, taxableEntityId, maybeCalendarYear(taxYear: String)).value.map {
         case Right(success) =>
           logger.info(s"[CalculationsFinalisationSummaryController][getCalculationsFinalisationSummary] - Successful Response: OK 200 - $success")
           Ok(Json.toJson(success))
@@ -52,5 +52,13 @@ class CalculationsFinalisationSummaryController @Inject()(getTaxLiabilitySummary
           Status(error.status)(error.toJson)
       }
     }
+  }
+
+  private def maybeCalendarYear(taxYear: String): Option[String] = {
+    taxYear match {
+      case ty if ty.nonEmpty => Some(s"20${ty.split("-").last}")
+      case _ => None
+    }
+  }
 }
 

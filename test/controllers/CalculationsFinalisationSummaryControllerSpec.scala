@@ -24,8 +24,8 @@ import play.api.http.Status.*
 import play.api.libs.json.{JsObject, Json}
 import play.api.test.Helpers.{contentAsJson, defaultAwaitTimeout}
 import service.CalculationResult
-import services.GetTaxLiabilitySummaryDataSA302Service
-import testConstants.hip.GetTaxLiabilitySummaryDataSA302TestConstants.successModelFull
+import services.GetCalculationDetailsService
+import testConstants.hip.GetTaxLiabilitySummaryDataSA302TestConstants.successTaxLiabilitySummaryDataSA302ModelFull
 import testUtils.TestSuite
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -33,26 +33,26 @@ import scala.concurrent.Future
 
 class CalculationsFinalisationSummaryControllerSpec extends TestSuite {
 
-  val service: GetTaxLiabilitySummaryDataSA302Service = mock[GetTaxLiabilitySummaryDataSA302Service]
+  val service: GetCalculationDetailsService = mock[GetCalculationDetailsService]
   val controller = new CalculationsFinalisationSummaryController(service, mockControllerComponents, authorisedAction)
 
   val taxYear: String = "2027"
   val taxableEntityId: String = "AB1234568"
-  val calculationId: String = "041f7e4d-87b9-4d4a-a296-3cfbdf92f7e2"
+  val calculationId: Option[String] = Some("041f7e4d-87b9-4d4a-a296-3cfbdf92f7e2")
 
-  val taxLiabilitySummaryDataSA302Response: String = Json.toJson(successModelFull).toString
+  val taxLiabilitySummaryDataSA302Response: String = Json.toJson(successTaxLiabilitySummaryDataSA302ModelFull).toString
   val errorResponse: JsObject = Json.obj("code" -> "error code", "reason" -> "error reason")
 
 
   def auth(isAgent: Boolean): Unit = if (isAgent) mockAuthAsAgent() else mockAuth()
 
-  def getTaxLiabilitySummaryDataSA302DetailsSuccess: CallHandler4[String, String, String, HeaderCarrier, CalculationResult[TaxLiabilitySummaryDataSA302Model]] =
-    (service.getTaxLiabilitySummaryDataSA302Details(_: String, _: String, _: String)(_: HeaderCarrier))
+  def getTaxLiabilitySummaryDataSA302DetailsSuccess: CallHandler4[String, String, Option[String], HeaderCarrier, CalculationResult[TaxLiabilitySummaryDataSA302Model]] =
+    (service.getTaxLiabilitySummaryDataSA302Details(_: String, _: String, _: Option[String])(_: HeaderCarrier))
       .expects(*, *, *, *)
-      .returning(EitherT(Future.successful(Right(successModelFull))))
+      .returning(EitherT(Future.successful(Right(successTaxLiabilitySummaryDataSA302ModelFull))))
 
-  def getTaxLiabilitySummaryDataSA302DetailsFailure(httpStatus: Int): CallHandler4[String, String, String, HeaderCarrier, CalculationResult[TaxLiabilitySummaryDataSA302Model]] =
-    (service.getTaxLiabilitySummaryDataSA302Details(_: String, _: String, _: String)(_: HeaderCarrier))
+  def getTaxLiabilitySummaryDataSA302DetailsFailure(httpStatus: Int): CallHandler4[String, String, Option[String], HeaderCarrier, CalculationResult[TaxLiabilitySummaryDataSA302Model]] =
+    (service.getTaxLiabilitySummaryDataSA302Details(_: String, _: String, _: Option[String])(_: HeaderCarrier))
       .expects(*, *, *, *)
       .returning(EitherT(Future.successful(Left(ErrorModel(httpStatus, ErrorBodyModel("error code", "error reason"))))))
 
@@ -65,7 +65,7 @@ class CalculationsFinalisationSummaryControllerSpec extends TestSuite {
           auth(isAgent)
           getTaxLiabilitySummaryDataSA302DetailsSuccess
 
-          controller.getCalculationsFinalisationSummary(taxYear, taxableEntityId, calculationId)(fakeRequestWithMtditid)
+          controller.getCalculationsFinalisationSummary(taxYear, taxableEntityId)(fakeRequestWithMtditid)
         }
 
         status(result) mustBe OK
@@ -80,7 +80,7 @@ class CalculationsFinalisationSummaryControllerSpec extends TestSuite {
             auth(isAgent)
             getTaxLiabilitySummaryDataSA302DetailsFailure(httpErrorCode)
 
-            controller.getCalculationsFinalisationSummary(taxYear, taxableEntityId, calculationId)(fakeRequestWithMtditid)
+            controller.getCalculationsFinalisationSummary(taxYear, taxableEntityId)(fakeRequestWithMtditid)
           }
 
           status(result) mustBe expectedErrorCode
