@@ -16,6 +16,7 @@
 
 package controllers
 
+import controllers.ControllerHelper.isDownstreamTimeout
 import controllers.predicates.AuthorisedAction
 import models.*
 import models.hip.taxLiabilitySummaryDataSA302.TaxLiabilitySummaryDataSA302Model
@@ -32,10 +33,6 @@ class CalculationsFinalisationSummaryController @Inject()(getCalculationDetailsS
                                                           cc: ControllerComponents,
                                                           authorisedAction: AuthorisedAction
                                            )(implicit ec: ExecutionContext) extends BackendController(cc) with Logging {
-
-  private def isDownstreamTimeout(status: Int): Boolean = {
-    status == 499 || status == 502 || status == 503
-  }
 
   def getCalculationsFinalisationSummary(taxYear: String, taxableEntityId: String): Action[AnyContent] = {
     authorisedAction.async { implicit user =>

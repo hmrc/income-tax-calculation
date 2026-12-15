@@ -31,6 +31,8 @@ This service runs on port: `localhost:9314`
 
 ### Calculation endpoints:
 
+- **GET     /tax-year-overviews/:nino/:taxyear** Retrieves the HIP tax year overview for a taxpayer and tax year. The JSON response contains `taxpayerDetails` and `taxbalanceDetails` at the top level. The request requires the `mtditid` header and authentication, as for calculation details.
+
 - **GET     /income-tax/view/calculations/liability/:nino/:calculationId** (IF Call) The IF call to retrieve calculation details for a particular Calculation ID
 
 - **GET     /income-tax/calculations-finalisation-summary/taxYear/:taxYear/taxableEntityId/:taxableEntityId** (HIP Call) The HIP call to retrieve the Tax Liability Summary Data for SA302 Mortgage Evidence
@@ -85,7 +87,5 @@ All Calculation requests / data is retrieved / updated via one of two downstream
 ### License
 
 This code is open source software licensed under the [Apache 2.0 License]("http://www.apache.org/licenses/LICENSE-2.0.html").
-
-
 
 
