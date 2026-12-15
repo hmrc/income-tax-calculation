@@ -101,6 +101,32 @@ object GetCalculationDetailsTestConstants {
           studentLoanApportionedIncomeThreshold = 10,
           studentLoanRate = 10
         ))),
+        codedOutUnderpayments = Some(CodedOutUnderpayments(
+          totalPayeUnderpayments = Some(500),
+          totalSelfAssessmentUnderpayments = Some(1000),
+          totalCollectedSelfAssessmentUnderpayments = Some(1500),
+          totalUncollectedSelfAssessmentUnderpayments = Some(2000),
+          payeUnderpaymentsDetail = Some(Seq(CodedOutUnderpaymentsDetail  (
+            relatedTaxYear = "2022-23",
+            amount = 1000,
+            source = Some("Source")
+          ))),
+          selfAssessmentUnderpaymentsDetail = Some(Seq(SelfAssessmentUnderpaymentsDetail(
+            relatedTaxYear = "2022-23",
+            amount = 1000,
+            saAccountingSystem = Some("SA Accounting System"),
+            source = Some("Source"),
+            codingReference = Some("Coding Reference"),
+            collectedAmount = Some(500),
+            uncollectedAmount = Some(500)
+          ))),
+          debt = Some(Seq(DebtDetail(
+            amount = 1000,
+            collectedAmount = BigDecimal(500),
+            uncollectedAmount = BigDecimal(500),
+            source = Some("Source"),
+          )))
+        )),
         employmentAndPensionsIncome = Some(EmploymentAndPensionsIncome(
           totalPayeEmploymentAndLumpSumIncome = Some(12456.23),
           totalOccupationalPensionIncome = Some(100),

@@ -85,6 +85,27 @@ object GetCalculationDetailsConstants {
           Some(12500),
           Some(20)
         ))),
+        codedOutUnderpayments = Some(CodedOutUnderpayments(
+          totalPayeUnderpayments = Some(5000.99),
+          totalSelfAssessmentUnderpayments = Some(5000.99),
+          totalCollectedSelfAssessmentUnderpayments = Some(5000.99),
+          totalUncollectedSelfAssessmentUnderpayments = Some(5000.99),
+          payeUnderpaymentsDetail = Some(Seq(CodedOutUnderpaymentsDetail(
+            relatedTaxYear = "string",
+            amount = 5000.99,
+            source = Some("customer")
+          ))),
+          selfAssessmentUnderpaymentsDetail = Some(Seq(SelfAssessmentUnderpaymentsDetail(
+            relatedTaxYear = "string",
+            amount = 5000.99,
+            saAccountingSystem = Some("ETMP"),
+            source = Some("customer"),
+            codingReference = None,
+            collectedAmount = None,
+            uncollectedAmount = None
+          ))),
+          debt = None
+        )),
         reliefs = Some(Reliefs(reliefsClaimed = Some(Seq(ReliefsClaimed(
           `type` = "vctSubscriptions",
           amountUsed = Some(5000.99)),
@@ -337,6 +358,7 @@ object GetCalculationDetailsConstants {
         )),
         marriageAllowanceTransferredIn = Some(MarriageAllowanceTransferredIn(amount = Some(5000.99))),
         studentLoans = None,
+        codedOutUnderpayments = None,
         reliefs = Some(Reliefs(reliefsClaimed = None,
           residentialFinanceCosts = Some(ResidentialFinanceCosts(totalResidentialFinanceCostsRelief = 5000.99)),
           foreignTaxCreditRelief = Some(ForeignTaxCreditRelief(totalForeignTaxCreditRelief = 5000.99)),
