@@ -22,8 +22,7 @@ import models.hip.taxLiabilitySummaryDataSA302.*
 object HipGetTaxLiabilitySummaryDataSA302Constants {
 
   val successTaxLiabilitySummaryDataSA302Model: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
-    metadata = Some(
-      Metadata(
+    metadata = Metadata(
         calculationId = "27-28",
         taxYear = 2027,
         calculationReason = CalculationReasonType.CustomerRequest,
@@ -31,7 +30,6 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         calculationType = CalculationType.DECLARE_FINALISATION,
         taxRegime = TaxRegimeType.UK,
         uniqueTaxpayerReference = "1234567890"
-      )
     ),
     data = Some(
       Data(
@@ -57,7 +55,8 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         gainsOnLifeInsurancePoliciesAsTaxPaid = Some(300),
         otherIncome = Some(BigDecimal(3500.00)),
         redundancyLumpSumsAndCompensation = Some(BigDecimal(12000.00)),
-        totalIncomeReceived = Some(65000),
+        totalIncomeReceived = 65000,
+        totalTaxableTransitionProfit = None,
         paymentsToRetirementAnnuityContract = Some(BigDecimal(400.00)),
         incomeTaxRelief = Some(12500),
         capitalGainLosses = Some(4000),
@@ -68,9 +67,10 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         giftOfInvestmentsAndPropertyToCharity = Some(6000),
         personalAllowance = Some(12500),
         reducedPersonalAllowance = Some(2000),
+        property = None,
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
-        totalAllowancesAndDeductions = Some(4300),
-        totalTaxableIncomeDue = Some(85000),
+        totalAllowancesAndDeductions = 4300,
+        totalTaxableIncomeDue = 85000,
         basicRateLimitExtension = Some(
           BasicRateLimitExtension(
             extendedBasicRateBand = Some(BigDecimal(125.55)),
@@ -148,7 +148,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
             )
           )
         ),
-        totalChargedTaxableIncome = Some(95000),
+        totalChargedTaxableIncome = 95000,
         incomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(62000.00)),
         taxDueOnTransitionProfit = Some(BigDecimal(1000.34)),
         totalIncomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(18000.00)),
@@ -173,7 +173,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
             totalResidentialFinanceCostsRelief = BigDecimal(1500.00)
           )
         ),
-        loanInterestFromInvestmentsRelief = Some(BigDecimal(1300.00)),
+        reliefForLoanInterestFromInvestments = Some(ReliefForLoanInterestFromInvestments(amount = BigDecimal(1300), rate = 20, loanInterestFromInvestmentsRelief = BigDecimal(1200))),
         basicRateDifferenceTaxReduction = Some(BigDecimal(3000.00)),
         foreignTaxCreditRelief = Some(BigDecimal(2300.00)),
         reliefClaimedOnQualifyingDistribution = Some(BigDecimal(4000.30)),
@@ -235,7 +235,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
             )
           )
         ),
-        taxDueOnAnnuityAndRoyaltyPayments = Some(BigDecimal(1200.00)),
+        annuityAndRoyaltyPayments = AnnuityAndRoyaltyPayments(amount = BigDecimal(1200), rate = 20, taxDueOnAnnuityAndRoyaltyPayments = BigDecimal(1200)),
         taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits = Some(BigDecimal(3200.00)),
         saUnderpaymentsCodedOut = Some(BigDecimal(460.10)),
         balanceOfPayeTax = Some(BigDecimal(1220.00)),
@@ -301,7 +301,6 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         incomeTaxAndNics4AndCgtDue = Some(BigDecimal(300.50)),
         incomeTaxAndNics2AndNics4AndCgtDue = Some(BigDecimal(400.00)),
         incomeTaxAndCgtDue = Some(BigDecimal(1200.00)),
-        incomeTaxOverpaid = Some(BigDecimal(320.10)),
         totalTaxAndNationalInsuranceContributionsDue = Some(BigDecimal(2500.30)),
         totalTaxDue = Some(BigDecimal(19300.30))
       )
