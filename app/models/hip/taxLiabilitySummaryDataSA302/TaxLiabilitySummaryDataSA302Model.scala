@@ -20,7 +20,7 @@ import enums.{CalculationReasonType, CalculationType, PlanType, TaxRegimeType}
 import play.api.libs.json.{Json, OFormat}
 
 case class TaxLiabilitySummaryDataSA302Model(
-                                              metadata: Option[Metadata],
+                                              metadata: Metadata,
                                               data: Option[Data],
                                               messages: Option[Messages])
 
@@ -65,7 +65,7 @@ case class Data(
                  gainsOnLifeInsurancePoliciesAsTaxPaid: Option[Int],
                  otherIncome: Option[BigDecimal],
                  redundancyLumpSumsAndCompensation: Option[BigDecimal],
-                 totalIncomeReceived: Option[Int],
+                 totalIncomeReceived: Int,
                  paymentsToRetirementAnnuityContract: Option[BigDecimal],
                  incomeTaxRelief: Option[Int],
                  capitalGainLosses: Option[Int],
@@ -77,16 +77,18 @@ case class Data(
                  personalAllowance: Option[Int],
                  reducedPersonalAllowance: Option[Int],
                  marriageAllowanceTransfer: Option[BigDecimal],
-                 totalAllowancesAndDeductions: Option[Int],
-                 totalTaxableIncomeDue: Option[Int],
+                 totalAllowancesAndDeductions: Int,
+                 totalTaxableIncomeDue: Int,
                  basicRateLimitExtension: Option[BasicRateLimitExtension],
                  payPensionsProfit: Option[PayPensionsProfit],
+                 property: Option[Property],
                  savingsAndGains: Option[SavingsAndGains],
                  dividends: Option[Dividends],
                  redundancyAndLumpSumsAndCompensation: Option[RedundancyAndLumpSumsAndCompensation],
                  gainsOnLifePolicies: Option[GainsOnLifePolicies],
-                 totalChargedTaxableIncome: Option[Int],
+                 totalChargedTaxableIncome: Int,
                  incomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal],
+                 totalTaxableTransitionProfit: Option[BigDecimal],
                  taxDueOnTransitionProfit: Option[BigDecimal],
                  totalIncomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal],
                  deficiencyRelief: Option[BigDecimal],
@@ -98,7 +100,7 @@ case class Data(
                  maintenanceAndAlimonyPaid: Option[BigDecimal],
                  marriageAllowanceTransferDetails: Option[MarriageAllowanceTransferDetails],
                  reliefForFinanceCosts: Option[ReliefForFinanceCosts],
-                 loanInterestFromInvestmentsRelief: Option[BigDecimal],
+                 reliefForLoanInterestFromInvestments: Option[ReliefForLoanInterestFromInvestments],
                  basicRateDifferenceTaxReduction: Option[BigDecimal],
                  foreignTaxCreditRelief: Option[BigDecimal],
                  reliefClaimedOnQualifyingDistribution: Option[BigDecimal],
@@ -109,12 +111,16 @@ case class Data(
                  pensionSavingsTaxCharges: Option[PensionSavingsTaxCharges],
                  statePensionLumpSum: Option[StatePensionLumpSum],
                  highIncomeChildBenefitCharge: Option[BigDecimal],
+                 winterFuelPayments: Option[BigDecimal],
                  underpaidTaxForEarlierYears: Option[BigDecimal],
                  incomeTaxLiability: Option[BigDecimal],
                  incomeTaxDue: Option[BigDecimal],
                  nics: Option[Nics],
                  studentLoanRepayments: Option[Seq[StudentLoanRepayments]],
-                 taxDueOnAnnuityAndRoyaltyPayments: Option[BigDecimal],
+                 annuityAndRoyaltyPayments: Option[AnnuityAndRoyaltyPayments],
+                 incomeTaxAndClass2NicsCharged: Option[BigDecimal],
+                 incomeTaxAndClass4NicsCharged: Option[BigDecimal],
+                 incomeTaxAndClass2NicsAndClass4NicsCharged: Option[BigDecimal],
                  taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits: Option[BigDecimal],
                  saUnderpaymentsCodedOut: Option[BigDecimal],
                  balanceOfPayeTax: Option[BigDecimal],
@@ -148,7 +154,8 @@ case class Data(
                  incomeTaxAndNics4AndCgtDue: Option[BigDecimal],
                  incomeTaxAndNics2AndNics4AndCgtDue: Option[BigDecimal],
                  incomeTaxAndCgtDue: Option[BigDecimal],
-                 incomeTaxOverpaid: Option[BigDecimal],
+                 taxAlreadyRefundedInTheYear: Option[BigDecimal],
+                 taxOverpaid: Option[BigDecimal],
                  totalTaxAndNationalInsuranceContributionsDue: Option[BigDecimal],
                  totalTaxDue: Option[BigDecimal]
                )
@@ -182,6 +189,12 @@ case class PayPensionsProfit(taxBands: Option[Seq[TaxBands]])
 
 object PayPensionsProfit {
   given format: OFormat[PayPensionsProfit] = Json.format[PayPensionsProfit]
+}
+
+case class Property(taxBands: Seq[TaxBands])
+
+object Property {
+  given format: OFormat[Property] = Json.format[Property]
 }
 
 case class SavingsAndGains(taxBands: Option[Seq[TaxBands]])
@@ -228,6 +241,11 @@ object ReliefForFinanceCosts {
   given format: OFormat[ReliefForFinanceCosts] = Json.format[ReliefForFinanceCosts]
 }
 
+case class ReliefForLoanInterestFromInvestments(amount: BigDecimal, rate: Float, loanInterestFromInvestmentsRelief: BigDecimal)
+
+object ReliefForLoanInterestFromInvestments {
+  given format: OFormat[ReliefForLoanInterestFromInvestments] = Json.format[ReliefForLoanInterestFromInvestments]
+}
 case class GiftAid(
                     incomeTaxDueOnGiftAidPayments: BigDecimal,
                     rate: BigDecimal,
@@ -298,6 +316,12 @@ case class StudentLoanRepayments(
 
 object StudentLoanRepayments {
   given format: OFormat[StudentLoanRepayments] = Json.format[StudentLoanRepayments]
+}
+
+case class AnnuityAndRoyaltyPayments (amount: BigDecimal, rate: Float, taxDueOnAnnuityAndRoyaltyPayments: BigDecimal)
+
+object AnnuityAndRoyaltyPayments {
+  given format: OFormat[AnnuityAndRoyaltyPayments] = Json.format[AnnuityAndRoyaltyPayments]
 }
 
 case class BusinessAssetsDisposalAndInvestorsRelief(
