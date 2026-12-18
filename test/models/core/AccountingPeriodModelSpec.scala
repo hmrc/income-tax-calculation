@@ -32,6 +32,15 @@ class AccountingPeriodModelSpec extends TestSuite {
       Json.toJson(testAccountingPeriodModel) mustBe testAccountingPeriodToJson
     }
 
+    "return an error when deserialising invalid JSON" in {
+      val invalidJson = Json.obj(
+        "accountingPeriodStartDate" -> "date",
+        "accountingPeriodEndDate" -> false
+      )
+
+      invalidJson.validate[AccountingPeriodModel](AccountingPeriodModel.desReads).isError mustBe true
+    }
+
   }
 
 }

@@ -202,6 +202,38 @@ class CalculationDetailsHipITest extends AnyWordSpec
         }
       }
 
+      "return a BAD_REQUEST when a BAD_REQUEST is returned from get calc details" in new Setup {
+        val response: String = Json.toJson(ErrorBodyModel("ERROR", "error")).toString()
+
+        authorised()
+
+        stubGetWithResponseBody("/income-tax/25-26/view/AA123123A/calculations-summary", OK, listCalcResponse)
+        stubGetWithResponseBody(hipUrlForCalculationDetails, BAD_REQUEST, response)
+
+        whenReady(buildClient(s"/income-tax-calculation/income-tax/nino/$successNino/calculation-details?taxYear=2026")
+          .withHttpHeaders(mtditidHeader, authorization, correlationId)
+          .get()) {
+          result =>
+            result.status mustBe BAD_REQUEST
+        }
+      }
+      
+      "return a BAD_GATEWAY response when a BAD_GATEWAY is returned from get calc details" in new Setup {
+        val response: String = Json.toJson(ErrorBodyModel("ERROR", "error")).toString()
+
+        authorised()
+
+        stubGetWithResponseBody("/income-tax/25-26/view/AA123123A/calculations-summary", OK, listCalcResponse)
+        stubGetWithResponseBody(hipUrlForCalculationDetails, BAD_GATEWAY, response)
+
+        whenReady(buildClient(s"/income-tax-calculation/income-tax/nino/$successNino/calculation-details?taxYear=2026")
+          .withHttpHeaders(mtditidHeader, authorization, correlationId)
+          .get()) {
+          result =>
+            result.status mustBe BAD_GATEWAY
+        }
+      }
+
       "return a NO_CONTENT when des returns an NOT_FOUND from get calc details legacy" in new Setup {
         
         val response: String = Json.toJson(ErrorBodyModel("ERROR", "error")).toString()
