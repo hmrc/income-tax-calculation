@@ -25,8 +25,7 @@ import uk.gov.hmrc.http.HttpResponse
 object GetTaxLiabilitySummaryDataSA302TestConstants {
 
   val successTaxLiabilitySummaryDataSA302ModelFull: TaxLiabilitySummaryDataSA302Model = TaxLiabilitySummaryDataSA302Model(
-    metadata = Some(
-      Metadata(
+    metadata = Metadata(
         calculationId = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
         taxYear = 2027,
         calculationReason = CalculationReasonType.CustomerRequest,
@@ -34,7 +33,6 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         calculationType = CalculationType.DECLARE_FINALISATION,
         taxRegime = TaxRegimeType.UK,
         uniqueTaxpayerReference = "1234567890"
-      )
     ),
     data = Some(
       Data(
@@ -60,7 +58,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         gainsOnLifeInsurancePoliciesAsTaxPaid = Some(300),
         otherIncome = Some(BigDecimal(3500.00)),
         redundancyLumpSumsAndCompensation = Some(BigDecimal(12000.00)),
-        totalIncomeReceived = Some(65000),
+        totalIncomeReceived = 65000,
         paymentsToRetirementAnnuityContract = Some(BigDecimal(400.00)),
         incomeTaxRelief = Some(12500),
         capitalGainLosses = Some(4000),
@@ -72,8 +70,9 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         personalAllowance = Some(12500),
         reducedPersonalAllowance = Some(2000),
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
-        totalAllowancesAndDeductions = Some(4300),
-        totalTaxableIncomeDue = Some(85000),
+        totalAllowancesAndDeductions = 4300,
+        totalTaxableIncomeDue = 85000,
+        property = None,
         basicRateLimitExtension = Some(
           BasicRateLimitExtension(
             extendedBasicRateBand = Some(BigDecimal(125.55)),
@@ -151,7 +150,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
             )
           )
         ),
-        totalChargedTaxableIncome = Some(95000),
+        totalChargedTaxableIncome = 95000,
         incomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(62000.00)),
         taxDueOnTransitionProfit = Some(BigDecimal(1000.34)),
         totalIncomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(18000.00)),
@@ -162,6 +161,8 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         seedEnterpriseInvestmentSchemeRelief = Some(BigDecimal(1200.10)),
         communityInvestmentTaxRelief = Some(BigDecimal(340.00)),
         maintenanceAndAlimonyPaid = Some(BigDecimal(2000.30)),
+        totalTaxableTransitionProfit = None,
+        winterFuelPayments = None,
         marriageAllowanceTransferDetails = Some(
           MarriageAllowanceTransferDetails(
             amount = BigDecimal(5300.13),
@@ -176,7 +177,11 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
             totalResidentialFinanceCostsRelief = BigDecimal(1500.00)
           )
         ),
-        loanInterestFromInvestmentsRelief = Some(BigDecimal(1300.00)),
+        reliefForLoanInterestFromInvestments = Some(ReliefForLoanInterestFromInvestments(
+          amount = BigDecimal(1300),
+          rate = 20,
+          loanInterestFromInvestmentsRelief = BigDecimal(1300)
+        )),
         basicRateDifferenceTaxReduction = Some(BigDecimal(3000.00)),
         foreignTaxCreditRelief = Some(BigDecimal(2300.00)),
         reliefClaimedOnQualifyingDistribution = Some(BigDecimal(4000.30)),
@@ -238,8 +243,14 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
             )
           )
         ),
-        taxDueOnAnnuityAndRoyaltyPayments = Some(BigDecimal(1200.00)),
+        annuityAndRoyaltyPayments = Some(AnnuityAndRoyaltyPayments(amount = 1200,
+          rate = 20,
+          taxDueOnAnnuityAndRoyaltyPayments = 1200)),
         taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits = Some(BigDecimal(3200.00)),
+        incomeTaxAndClass2NicsCharged = None,
+        incomeTaxAndClass4NicsCharged = None,
+        incomeTaxAndClass2NicsAndClass4NicsCharged = None,
+        taxAlreadyRefundedInTheYear = None,
         saUnderpaymentsCodedOut = Some(BigDecimal(460.10)),
         balanceOfPayeTax = Some(BigDecimal(1220.00)),
         stateBenefits = Some(BigDecimal(12500.00)),
@@ -252,6 +263,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         underpaidTaxAdjustedInLaterTaxYear = Some(BigDecimal(1500.00)),
         totalTaxDeducted = Some(BigDecimal(2100.00)),
         incomeTaxOverPaid = Some(BigDecimal(3000.00)),
+        taxOverpaid = None,
         incomeTaxAndClass2NicsDue = Some(BigDecimal(1450.00)),
         incomeTaxAndClass4NicsDue = Some(BigDecimal(780.00)),
         incomeTaxAndClass2NicsAndClass4NicsDue = Some(BigDecimal(2150.00)),
@@ -304,7 +316,6 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         incomeTaxAndNics4AndCgtDue = Some(BigDecimal(300.50)),
         incomeTaxAndNics2AndNics4AndCgtDue = Some(BigDecimal(400.00)),
         incomeTaxAndCgtDue = Some(BigDecimal(1200.00)),
-        incomeTaxOverpaid = Some(BigDecimal(320.10)),
         totalTaxAndNationalInsuranceContributionsDue = Some(BigDecimal(2500.30)),
         totalTaxDue = Some(BigDecimal(19300.30))
       )
