@@ -106,7 +106,7 @@ object GetCalculationDetailsTestConstants {
           totalSelfAssessmentUnderpayments = Some(1000),
           totalCollectedSelfAssessmentUnderpayments = Some(1500),
           totalUncollectedSelfAssessmentUnderpayments = Some(2000),
-          payeUnderpaymentsDetail = Some(Seq(CodedOutUnderpaymentsDetail  (
+          payeUnderpaymentsDetail = Some(Seq(CodedOutUnderpaymentsDetail(
             relatedTaxYear = "2022-23",
             amount = 1000,
             source = Some("Source")
@@ -346,4 +346,263 @@ object GetCalculationDetailsTestConstants {
       submissionChannel = None
     )
 
+  val calculationHipModelFull: Calculation = Calculation(
+    allowancesAndDeductions = Some(AllowancesAndDeductions(
+      personalAllowance = Some(50000),
+      marriageAllowanceTransferOut = Some(MarriageAllowanceTransferOut(
+        personalAllowanceBeforeTransferOut = 432.12,
+        transferredOutAmount = 350.00
+      )),
+        reducedPersonalAllowance = Some(100),
+        giftOfInvestmentsAndPropertyToCharity = Some(100),
+        lossesAppliedToGeneralIncome = Some(10),
+        totalPartnershipLossesBroughtForward = Some(50.99),
+        qualifyingLoanInterestFromInvestments = Some(50.99),
+        postCessationTradeReceipts = Some(100),
+        paymentsToTradeUnionsForDeathBenefits = Some(100),
+        grossAnnuityPayments = Some(100),
+        pensionContributions = Some(100)
+    )),
+    reliefs = Some(Reliefs(
+      residentialFinanceCosts = Some(ResidentialFinanceCosts(
+        totalResidentialFinanceCostsRelief = 100
+      )),
+      reliefsClaimed = Some(Seq(ReliefsClaimed(
+        `type` = "type",
+        amountUsed = Some(100)
+      ))),
+      foreignTaxCreditRelief = Some(ForeignTaxCreditRelief(
+        totalForeignTaxCreditRelief = 100
+      )),
+      topSlicingRelief = Some(TopSlicingRelief(
+        amount = Some(100)
+      )),
+      giftAidTaxReductionWhereBasicRateDiffers = Some(GiftAidTaxReductionWhereBasicRateDiffers(
+        amount = Some(100)
+      ))
+    )),
+    taxDeductedAtSource = Some(TaxDeductedAtSource(
+      bbsi = Some(100),
+      ukLandAndProperty = Some(122.44),
+      cis = Some(100),
+      voidedIsa = Some(100),
+      payeEmployments = Some(101),
+      occupationalPensions = Some(100),
+      stateBenefits = Some(100),
+      specialWithholdingTaxOrUkTaxPaid = Some(100),
+      inYearAdjustmentCodedInLaterTaxYear = Some(100),
+      taxTakenOffTradingIncome = Some(100),
+      taxTakenOffOtherIncome = Some(100)
+    )),
+    giftAid = Some(GiftAid(
+      grossGiftAidPayments = 100,
+      giftAidTax = 100
+    )),
+    marriageAllowanceTransferredIn = Some(MarriageAllowanceTransferredIn(
+      amount = Some(100)
+    )),
+    studentLoans = Some(Seq(StudentLoan(
+      planType = "planType",
+      studentLoanTotalIncomeAmount = 100,
+      studentLoanChargeableIncomeAmount = 100,
+      studentLoanRepaymentAmount = 100,
+      studentLoanRepaymentAmountNetOfDeductions = 100,
+      studentLoanApportionedIncomeThreshold = 100,
+      studentLoanRate = 100
+    ))),
+    codedOutUnderpayments = Some(CodedOutUnderpayments(
+      totalPayeUnderpayments = Some(123.34),
+      payeUnderpaymentsDetail = Some(Seq(CodedOutUnderpaymentsDetail(
+        relatedTaxYear = "2022-23",
+        amount = 1000,
+        source = Some("Source")
+      ))),
+      totalSelfAssessmentUnderpayments = Some(1000),
+      totalCollectedSelfAssessmentUnderpayments = Some(1500),
+      totalUncollectedSelfAssessmentUnderpayments = Some(2000),
+      selfAssessmentUnderpaymentsDetail = Some(Seq(SelfAssessmentUnderpaymentsDetail(
+        relatedTaxYear = "2022-23",
+        amount = 1000,
+        saAccountingSystem = Some("SA Accounting System"),
+        source = Some("Source"),
+        codingReference = Some("Coding Reference"),
+        collectedAmount = Some(500),
+        uncollectedAmount = Some(500)
+      ))),
+      debt = Some(Seq(DebtDetail(
+        amount = 1000,
+        collectedAmount = BigDecimal(500),
+        uncollectedAmount = BigDecimal(500),
+        source = Some("Source")
+      )))
+    )),
+    employmentAndPensionsIncome = Some(EmploymentAndPensionsIncome(
+      totalPayeEmploymentAndLumpSumIncome = Some(1234.56),
+      totalOccupationalPensionIncome = Some(1234.56),
+      totalBenefitsInKind = Some(1234.56)
+    )),
+    employmentExpenses = Some(EmploymentExpenses(
+      totalEmploymentExpenses = Some(1234.56)
+    )),
+    stateBenefitsIncome = Some(StateBenefitsIncome(
+      totalStateBenefitsIncome = Some(5000.99),
+      totalStateBenefitsIncomeExcStatePensionLumpSum = Some(5000.99)
+    )),
+    shareSchemesIncome = Some(ShareSchemesIncome(
+      totalIncome = 5000.99
+    )),
+    foreignIncome = Some(ForeignIncome(
+      chargeableOverseasPensionsStateBenefitsRoyalties = Some(1234.56),
+      chargeableAllOtherIncomeReceivedWhilstAbroad = Some(1234.56),
+      overseasIncomeAndGains = Some(OverseasIncomeAndGains(
+        gainAmount = 1234.56
+      )),
+      totalForeignBenefitsAndGifts = Some(1234.56)
+    )),
+    chargeableEventGainsIncome = Some(ChargeableEventGainsIncome(
+      totalOfAllGains = 3021
+    )),
+    savingsAndGainsIncome = Some(SavingsAndGainsIncome(
+      chargeableForeignSavingsAndGains = Some(5),
+      totalUkSavingsAndGains = Some(5)
+    )),
+    dividendsIncome = Some(DividendsIncome(
+      totalUkDividends = Some(1000),
+      chargeableForeignDividends = Some(500)
+    )),
+    partnerIncome = Some(PartnerIncome(
+      totalPartnerIncome = 5000.99
+    )),
+    incomeSummaryTotals = Some(IncomeSummaryTotals(
+      totalForeignPropertyProfit = Some(10)
+    )),
+    taxCalculation = Some(TaxCalculation(
+      incomeTax = IncomeTax(
+        totalIncomeReceivedFromAllSources = 50000,
+        totalAllowancesAndDeductions = 10000,
+        totalTaxableIncome = 25000,
+        payPensionsProfit = Some(PayPensionsProfit(
+          taxBands = Some(Seq(TaxBands(
+            name = "name",
+            rate = 50,
+            bandLimit = 15,
+            apportionedBandLimit = 5,
+            income = 2300,
+            taxAmount = 150.11
+          )))
+        )),
+        property = Some(Property(
+          taxBands = Some(Seq(TaxBands(
+            name = "property",
+            rate = 20,
+            bandLimit = 10000,
+            apportionedBandLimit = 10000,
+            income = 5000,
+            taxAmount = 1000
+          )))
+        )),
+        savingsAndGains = Some(SavingsAndGains(
+          taxableIncome = 4000,
+          taxBands = Some(Seq(TaxBands(
+            name = "name1",
+            rate = 100.11,
+            bandLimit = 20,
+            apportionedBandLimit = 10,
+            income = 5000,
+            taxAmount = 150
+          )))
+        )),
+        dividends = Some(Dividends(
+          taxableIncome = 15000,
+          taxBands = Some(Seq(TaxBands(
+            name = "name2",
+            rate = 200.22,
+            bandLimit = 15,
+            apportionedBandLimit = 10,
+            income = 10000,
+            taxAmount = 2000
+          )))))),
+      nics = Some(Nics(
+        class2Nics = Some(Class2Nics(
+          amount = Some(4500.11)
+        )),
+        class4Nics = Some(Class4Nics(
+          nic4Bands = Seq(Nic4Bands(
+            name = "nic 4 name",
+            rate = 111.11,
+            income = 45000,
+            amount = 2400
+          ))
+        ))
+      )),
+      capitalGainsTax = Some(CapitalGainsTax(
+        totalTaxableGains = 3500.11,
+        adjustments = Some(200),
+        foreignTaxCreditRelief = Some(200),
+        taxOnGainsAlreadyPaid = Some(50),
+        capitalGainsTaxDue = 100,
+      )),
+      debtCodedOut = Some(4000.11),
+      totalStudentLoansRepaymentAmount = Some(23456.22),
+      saUnderpaymentsCodedOut = Some(12345.11),
+      totalAnnuityPaymentsTaxCharged = Some(100),
+      totalRoyaltyPaymentsTaxCharged = Some(100),
+      totalIncomeTaxAndNicsDue = 1000,
+      totalTaxDeducted = Some(123),
+      totalIncomeTaxAndNicsAndCgt = Some(100.22),
+      taxRefundedOrSetOff = Some(50),
+      totalTaxAndNicsDue = Some(1000)
+    )),
+    endOfYearEstimate = Some(EndOfYearEstimate(
+      incomeSource = Some(List(IncomeSource(
+        incomeSourceType = "incomeSource",
+        incomeSourceName = Some("incomeSourceName"),
+        taxableIncome = 4500
+      ))),
+      totalAllowancesAndDeductions = Some(400),
+      totalEstimatedIncome = Some(400),
+      totalTaxableIncome = Some(200),
+      incomeTaxAmount = Some(200.13),
+      nic2 = Some(100),
+      nic4 = Some(100),
+      totalNicAmount = Some(200),
+      totalTaxDeductedBeforeCodingOut = Some(100),
+      saUnderpaymentsCodedOut = Some(50),
+      totalStudentLoansRepaymentAmount = Some(23456.22),
+      totalAnnuityPaymentsTaxCharged = Some(100),
+      totalRoyaltyPaymentsTaxCharged = Some(100),
+      totalTaxDeducted = Some(123),
+      incomeTaxNicAmount = Some(200),
+      cgtAmount = Some(100.22),
+      incomeTaxNicAndCgtAmount = Some(300.22),
+      taxRefundedOrSetOffAmount = Some(50),
+      totalTaxAndNicsAmount = Some(1000)
+    )),
+    pensionSavingsTaxCharges = Some(PensionSavingsTaxCharges(
+      totalPensionCharges = Some(400),
+      totalTaxPaid = Some(1000.50),
+      totalPensionChargesDue = Some(600)
+    )),
+    otherIncome = Some(OtherIncome(
+      totalOtherIncome = 2000
+    )),
+    transitionProfit = Some(TransitionProfit(
+      totalTaxableTransitionProfit = Some(300)
+    )),
+    highIncomeChildBenefitCharge = Some(HighIncomeChildBenefitCharge(
+      adjustedNetIncome = 50.99,
+      amountOfChildBenefitReceived = 100,
+      incomeThreshold = 500,
+      childBenefitChargeTaper = 500,
+      rate = 10,
+      highIncomeChildBenefitCharge = 456.77
+    )),
+    pensionContributionReliefs = Some(PensionContributionReliefs(
+      totalPensionContributionReliefs = 300,
+      pensionContributionDetail = PensionContributionDetail(
+        regularPensionContributions = Some(200),
+        oneOffPensionContributionsPaid = Some(100)
+      )
+    ))
+  )
 }

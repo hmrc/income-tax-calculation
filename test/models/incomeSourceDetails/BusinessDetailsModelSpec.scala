@@ -16,13 +16,16 @@
 
 package models.incomeSourceDetails
 
-import play.api.libs.json._
+import models.core.AccountingPeriodModel
+import play.api.libs.json.*
 import testConstants.BusinessDetailsTestConstants.{testBusinessDetailsJson, testBusinessDetailsModel, testBusinessDetailsToJson, testMinimumBusinessDetailsJson, testMinimumBusinessDetailsModel}
 import testUtils.TestSuite
 
+import java.time.LocalDate
+
 class BusinessDetailsModelSpec extends TestSuite {
 
-  "The BusinessDetailsaModel" should {
+  "The BusinessDetailsModel" should {
 
     "read from DES Json with all fields" in {
       Json.fromJson(testBusinessDetailsJson)(BusinessDetailsModel.desReads) mustBe JsSuccess(testBusinessDetailsModel)
@@ -36,5 +39,68 @@ class BusinessDetailsModelSpec extends TestSuite {
       Json.toJson(testBusinessDetailsModel) mustBe testBusinessDetailsToJson
     }
 
+  }
+
+  "IncomeSourceDetailsModel" should {
+
+    "have valid JSON serialisation and deserialisation" in {
+      val model = IncomeSourceDetailsModel(
+        processingDate = "2024-01-01T00:00:00Z",
+        taxPayerDisplayResponse = TaxPayerDisplayResponse(
+          nino = "AA123456A",
+          mtdbsa = "XAIT00000000000",
+          yearOfMigration = Some("2024"),
+          businesses = List(BusinessDetailsModel(
+            incomeSourceId = "incomeSourceId",
+            accountingPeriod = AccountingPeriodModel(
+              start = LocalDate.of(2024, 1, 1),
+              end = LocalDate.of(2024, 12, 31)
+            ),
+            firstAccountingPeriodEndDate = Some(LocalDate.of(2024, 12, 31))
+          )),
+          property = Some(PropertyDetailsModel(
+            incomeSourceId = "incomeSourceId",
+            accountingPeriod = AccountingPeriodModel(
+              start = LocalDate.of(2024, 1, 1),
+              end = LocalDate.of(2024, 12, 31)
+            ),
+            firstAccountingPeriodEndDate = Some(LocalDate.of(2024, 12, 31))
+          ))
+        )
+      )
+
+      val json = Json.obj(
+        "processingDate" -> "2024-01-01T00:00:00Z",
+        "taxPayerDisplayResponse" -> Json.obj(
+          "nino" -> "AA123456A",
+          "mtdId" -> "XAIT00000000000",
+          "yearOfMigration" -> "2024",
+          "businessData" -> Json.arr(Json.obj(
+            "incomeSourceId" -> "incomeSourceId",
+            "accountingPeriodStartDate" -> "2024-01-01",
+            "accountingPeriodEndDate" -> "2024-12-31",
+            "firstAccountingPeriodEndDate" -> "2024-12-31"
+          )),
+          "propertyData" -> Json.arr(Json.obj(
+            "incomeSourceId" -> "incomeSourceId",
+            "accountingPeriodStartDate" -> "2024-01-01",
+            "accountingPeriodEndDate" -> "2024-12-31",
+            "firstAccountingPeriodEndDate" -> "2024-12-31"
+          ))
+        )
+      )
+
+      json.validate[IncomeSourceDetailsModel](IncomeSourceDetailsModel.desReads) mustBe JsSuccess(model)
+
+    }
+
+    "return an error when deserialising invalid JSON" in {
+      val invalidJson = Json.obj(
+        "processingDate" -> "2024-01-01T00:00:00Z",
+        "taxPayerDisplayResponse" -> "invalid"
+      )
+
+      invalidJson.validate[IncomeSourceDetailsModel].isError mustBe true
+    }
   }
 }

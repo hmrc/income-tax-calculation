@@ -121,6 +121,14 @@
           "saAccountingSystem": "ETMP",
           "source": "customer"
         }
+      ],
+      "debt" : [
+        {
+          "amount": 5000.99,
+          "source": "Customer",
+          "collectedAmount": 5000.99,
+          "uncollectedAmount": 5000.99
+        }
       ]
     },
     "employmentAndPensionsIncome": {

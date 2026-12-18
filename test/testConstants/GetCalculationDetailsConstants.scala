@@ -104,7 +104,12 @@ object GetCalculationDetailsConstants {
             collectedAmount = None,
             uncollectedAmount = None
           ))),
-          debt = None
+          debt = Some(Seq(DebtDetail(
+            amount = 5000.99,
+            source = Some("Customer"),
+            collectedAmount = 5000.99,
+            uncollectedAmount = 5000.99
+          )))
         )),
         reliefs = Some(Reliefs(reliefsClaimed = Some(Seq(ReliefsClaimed(
           `type` = "vctSubscriptions",

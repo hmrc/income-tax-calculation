@@ -87,6 +87,19 @@ class CalculationsFinalisationSummaryControllerSpec extends TestSuite {
           contentAsJson(result) mustBe errorResponse
         }
       }
+
+      "return a NotFound (404) status when the downstream returns a NoContent (204) status" in {
+
+        val result = {
+          auth(isAgent)
+          getTaxLiabilitySummaryDataSA302DetailsFailure(NO_CONTENT)
+
+          controller.getCalculationsFinalisationSummary(taxYear, taxableEntityId)(fakeRequestWithMtditid)
+        }
+
+        status(result) mustBe NOT_FOUND
+        contentAsJson(result) mustBe errorResponse
+      }
     }
   }
 }
