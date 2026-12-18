@@ -43,5 +43,14 @@ class IncomeSourceDetailsResponseModelSpec extends TestSuite {
     "have the correct Error Message" in {
       testIncomeSourceDetailsError.reason mustBe "Dummy error message"
     }
+
+    "return an error when deserialising invalid JSON" in {
+      val invalidJson = Json.obj(
+        "status" -> "Status",
+        "reason" -> 123,
+      )
+
+      invalidJson.validate[IncomeSourceDetailsError].isError mustBe true
+    }
   }
 }
