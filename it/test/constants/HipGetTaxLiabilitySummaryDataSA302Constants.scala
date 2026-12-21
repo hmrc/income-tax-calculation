@@ -71,6 +71,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
         totalAllowancesAndDeductions = 4300,
         totalTaxableIncomeDue = 85000,
+        winterFuelPayments = Some(BigDecimal(0)),
         basicRateLimitExtension = Some(
           BasicRateLimitExtension(
             extendedBasicRateBand = Some(BigDecimal(125.55)),
