@@ -68,6 +68,11 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         personalAllowance = Some(12500),
         reducedPersonalAllowance = Some(2000),
         property = None,
+        taxAlreadyRefundedInTheYear = None,
+        incomeTaxAndClass2NicsCharged = None,
+        incomeTaxAndClass4NicsCharged = None,
+        incomeTaxAndClass2NicsAndClass4NicsCharged = None,
+        taxOverpaid = None,
         marriageAllowanceTransfer = Some(BigDecimal(4300.00)),
         totalAllowancesAndDeductions = 4300,
         totalTaxableIncomeDue = 85000,
@@ -236,7 +241,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
             )
           )
         ),
-        annuityAndRoyaltyPayments = AnnuityAndRoyaltyPayments(amount = BigDecimal(1200), rate = 20, taxDueOnAnnuityAndRoyaltyPayments = BigDecimal(1200)),
+        annuityAndRoyaltyPayments = Some(AnnuityAndRoyaltyPayments(amount = BigDecimal(1200), rate = 20, taxDueOnAnnuityAndRoyaltyPayments = BigDecimal(1200))),
         taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits = Some(BigDecimal(3200.00)),
         saUnderpaymentsCodedOut = Some(BigDecimal(460.10)),
         balanceOfPayeTax = Some(BigDecimal(1220.00)),
