@@ -16,6 +16,7 @@
 
 package controllers
 
+import controllers.ControllerHelper.isDownstreamTimeout
 import controllers.predicates.AuthorisedAction
 import models.*
 import play.api.Logging
@@ -31,10 +32,6 @@ class CalculationListController @Inject()(getCalculationDetailsService: GetCalcu
                                           cc: ControllerComponents,
                                           authorisedAction: AuthorisedAction
                                            )(implicit ec: ExecutionContext) extends BackendController(cc) with Logging {
-
-  private def isDownstreamTimeout(status: Int): Boolean = {
-    status == 499 || status == 502 || status == 503
-  }
 
   def getCalculationList(nino: String, taxYear: String): Action[AnyContent] =
     authorisedAction.async { implicit user =>
@@ -52,4 +49,3 @@ class CalculationListController @Inject()(getCalculationDetailsService: GetCalcu
       }
     }
 }
-
