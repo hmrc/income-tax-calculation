@@ -20,7 +20,7 @@ import enums.{CalculationReasonType, CalculationType, PlanType, TaxRegimeType}
 import play.api.libs.json.{Json, OFormat}
 
 case class TaxLiabilitySummaryDataSA302Model(
-                                              metadata: Option[Metadata],
+                                              metadata: Metadata,
                                               data: Option[Data],
                                               messages: Option[Messages])
 
@@ -65,7 +65,7 @@ case class Data(
                  gainsOnLifeInsurancePoliciesAsTaxPaid: Option[Int],
                  otherIncome: Option[BigDecimal],
                  redundancyLumpSumsAndCompensation: Option[BigDecimal],
-                 totalIncomeReceived: Option[Int],
+                 totalIncomeReceived: Int,
                  paymentsToRetirementAnnuityContract: Option[BigDecimal],
                  incomeTaxRelief: Option[Int],
                  capitalGainLosses: Option[Int],
@@ -77,16 +77,18 @@ case class Data(
                  personalAllowance: Option[Int],
                  reducedPersonalAllowance: Option[Int],
                  marriageAllowanceTransfer: Option[BigDecimal],
-                 totalAllowancesAndDeductions: Option[Int],
-                 totalTaxableIncomeDue: Option[Int],
+                 totalAllowancesAndDeductions: Int,
+                 totalTaxableIncomeDue: Int,
                  basicRateLimitExtension: Option[BasicRateLimitExtension],
                  payPensionsProfit: Option[PayPensionsProfit],
+                 property: Option[Property],
                  savingsAndGains: Option[SavingsAndGains],
                  dividends: Option[Dividends],
                  redundancyAndLumpSumsAndCompensation: Option[RedundancyAndLumpSumsAndCompensation],
                  gainsOnLifePolicies: Option[GainsOnLifePolicies],
-                 totalChargedTaxableIncome: Option[Int],
-                 incomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal],
+                 totalChargedTaxableIncome: Int,
+                 incomeTaxDueAfterAllowancesAndReliefs: BigDecimal,
+                 totalTaxableTransitionProfit: BigDecimal,
                  taxDueOnTransitionProfit: Option[BigDecimal],
                  totalIncomeTaxDueAfterAllowancesAndReliefs: Option[BigDecimal],
                  deficiencyRelief: Option[BigDecimal],
@@ -98,7 +100,7 @@ case class Data(
                  maintenanceAndAlimonyPaid: Option[BigDecimal],
                  marriageAllowanceTransferDetails: Option[MarriageAllowanceTransferDetails],
                  reliefForFinanceCosts: Option[ReliefForFinanceCosts],
-                 loanInterestFromInvestmentsRelief: Option[BigDecimal],
+                 reliefForLoanInterestFromInvestments: Option[ReliefForLoanInterestFromInvestments],
                  basicRateDifferenceTaxReduction: Option[BigDecimal],
                  foreignTaxCreditRelief: Option[BigDecimal],
                  reliefClaimedOnQualifyingDistribution: Option[BigDecimal],
@@ -109,12 +111,16 @@ case class Data(
                  pensionSavingsTaxCharges: Option[PensionSavingsTaxCharges],
                  statePensionLumpSum: Option[StatePensionLumpSum],
                  highIncomeChildBenefitCharge: Option[BigDecimal],
+                 winterFuelPayments: Option[BigDecimal],
                  underpaidTaxForEarlierYears: Option[BigDecimal],
                  incomeTaxLiability: Option[BigDecimal],
                  incomeTaxDue: Option[BigDecimal],
                  nics: Option[Nics],
                  studentLoanRepayments: Option[Seq[StudentLoanRepayments]],
-                 taxDueOnAnnuityAndRoyaltyPayments: Option[BigDecimal],
+                 annuityAndRoyaltyPayments: Option[AnnuityAndRoyaltyPayments],
+                 incomeTaxAndClass2NicsCharged: Option[BigDecimal],
+                 incomeTaxAndClass4NicsCharged: Option[BigDecimal],
+                 incomeTaxAndClass2NicsAndClass4NicsCharged: Option[BigDecimal],
                  taxDeductedFromAllEmploymentsAndUkPensionsAndStateBenefits: Option[BigDecimal],
                  saUnderpaymentsCodedOut: Option[BigDecimal],
                  balanceOfPayeTax: Option[BigDecimal],
@@ -148,9 +154,11 @@ case class Data(
                  incomeTaxAndNics4AndCgtDue: Option[BigDecimal],
                  incomeTaxAndNics2AndNics4AndCgtDue: Option[BigDecimal],
                  incomeTaxAndCgtDue: Option[BigDecimal],
-                 incomeTaxOverpaid: Option[BigDecimal],
+                 taxAlreadyRefundedInTheYear: Option[BigDecimal],
+                 taxOverpaid: Option[BigDecimal],
                  totalTaxAndNationalInsuranceContributionsDue: Option[BigDecimal],
-                 totalTaxDue: Option[BigDecimal]
+                 totalTaxDue: Option[BigDecimal],
+                 taxPaidOther: Option[BigDecimal]
                )
 
 object Data {
@@ -178,31 +186,37 @@ object TaxBands {
   given format: OFormat[TaxBands] = Json.format[TaxBands]
 }
 
-case class PayPensionsProfit(taxBands: Option[Seq[TaxBands]])
+case class PayPensionsProfit(taxBands: Seq[TaxBands])
 
 object PayPensionsProfit {
   given format: OFormat[PayPensionsProfit] = Json.format[PayPensionsProfit]
 }
 
-case class SavingsAndGains(taxBands: Option[Seq[TaxBands]])
+case class Property(taxBands: Seq[TaxBands])
+
+object Property {
+  given format: OFormat[Property] = Json.format[Property]
+}
+
+case class SavingsAndGains(taxBands: Seq[TaxBands])
 
 object SavingsAndGains {
   given format: OFormat[SavingsAndGains] = Json.format[SavingsAndGains]
 }
 
-case class Dividends(taxBands: Option[Seq[TaxBands]])
+case class Dividends(taxBands: Seq[TaxBands])
 
 object Dividends {
   given format: OFormat[Dividends] = Json.format[Dividends]
 }
 
-case class RedundancyAndLumpSumsAndCompensation(taxBands: Option[Seq[TaxBands]])
+case class RedundancyAndLumpSumsAndCompensation(taxBands: Seq[TaxBands])
 
 object RedundancyAndLumpSumsAndCompensation {
   given format: OFormat[RedundancyAndLumpSumsAndCompensation] = Json.format[RedundancyAndLumpSumsAndCompensation]
 }
 
-case class GainsOnLifePolicies(taxBands: Option[Seq[TaxBands]])
+case class GainsOnLifePolicies(taxBands: Seq[TaxBands])
 
 object GainsOnLifePolicies {
   given format: OFormat[GainsOnLifePolicies] = Json.format[GainsOnLifePolicies]
@@ -228,6 +242,11 @@ object ReliefForFinanceCosts {
   given format: OFormat[ReliefForFinanceCosts] = Json.format[ReliefForFinanceCosts]
 }
 
+case class ReliefForLoanInterestFromInvestments(amount: BigDecimal, rate: Float, loanInterestFromInvestmentsRelief: BigDecimal)
+
+object ReliefForLoanInterestFromInvestments {
+  given format: OFormat[ReliefForLoanInterestFromInvestments] = Json.format[ReliefForLoanInterestFromInvestments]
+}
 case class GiftAid(
                     incomeTaxDueOnGiftAidPayments: BigDecimal,
                     rate: BigDecimal,
@@ -238,9 +257,9 @@ object GiftAid {
   given format: OFormat[GiftAid] = Json.format[GiftAid]
 }
 
-case class PensionSavingsTaxCharges(totalPensionSavingsCharges: Option[BigDecimal],
-                                    totalTaxPaid: Option[BigDecimal],
-                                    grossPensionCharges: Option[BigDecimal])
+case class PensionSavingsTaxCharges(totalPensionSavingsCharges: BigDecimal,
+                                    totalTaxPaid: BigDecimal,
+                                    grossPensionCharges: BigDecimal)
 
 object PensionSavingsTaxCharges {
   given format: OFormat[PensionSavingsTaxCharges] = Json.format[PensionSavingsTaxCharges]
@@ -300,6 +319,12 @@ object StudentLoanRepayments {
   given format: OFormat[StudentLoanRepayments] = Json.format[StudentLoanRepayments]
 }
 
+case class AnnuityAndRoyaltyPayments (amount: BigDecimal, rate: Float, taxDueOnAnnuityAndRoyaltyPayments: BigDecimal)
+
+object AnnuityAndRoyaltyPayments {
+  given format: OFormat[AnnuityAndRoyaltyPayments] = Json.format[AnnuityAndRoyaltyPayments]
+}
+
 case class BusinessAssetsDisposalAndInvestorsRelief(
                                                      taxableGains: BigDecimal,
                                                      rate: BigDecimal,
@@ -320,14 +345,14 @@ object CgtTaxBands {
   given format: OFormat[CgtTaxBands] = Json.format[CgtTaxBands]
 }
 
-case class ResidentialProperty(cgtTaxBands: Option[Seq[CgtTaxBands]])
+case class ResidentialProperty(cgtTaxBands: Seq[CgtTaxBands])
 
 object ResidentialProperty {
   given format: OFormat[ResidentialProperty] = Json.format[ResidentialProperty]
 }
 
 case class OtherGains(
-                       cgtTaxBands: Option[Seq[CgtTaxBands]]
+                       cgtTaxBands: Seq[CgtTaxBands]
                      )
 
 object OtherGains {
