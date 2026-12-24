@@ -82,7 +82,6 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         ),
         payPensionsProfit = Some(
           PayPensionsProfit(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -91,12 +90,10 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(4500.22)
                 )
               )
-            )
           )
         ),
         savingsAndGains = Some(
           SavingsAndGains(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -105,12 +102,10 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(3200.50)
                 )
               )
-            )
           )
         ),
         dividends = Some(
           Dividends(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -119,12 +114,10 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(6700.10)
                 )
               )
-            )
           )
         ),
         redundancyAndLumpSumsAndCompensation = Some(
           RedundancyAndLumpSumsAndCompensation(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -132,13 +125,11 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   income = 4000,
                   taxAmount = BigDecimal(1700.25)
                 )
-              )
             )
           )
         ),
         gainsOnLifePolicies = Some(
           GainsOnLifePolicies(
-            Some(
               Seq(
                 TaxBands(
                   name = "SSR",
@@ -146,12 +137,11 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   income = 3000,
                   taxAmount = BigDecimal(650.00)
                 )
-              )
             )
           )
         ),
         totalChargedTaxableIncome = 95000,
-        incomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(62000.00)),
+        incomeTaxDueAfterAllowancesAndReliefs = BigDecimal(62000.00),
         taxDueOnTransitionProfit = Some(BigDecimal(1000.34)),
         totalIncomeTaxDueAfterAllowancesAndReliefs = Some(BigDecimal(18000.00)),
         deficiencyRelief = Some(BigDecimal(200.00)),
@@ -161,7 +151,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         seedEnterpriseInvestmentSchemeRelief = Some(BigDecimal(1200.10)),
         communityInvestmentTaxRelief = Some(BigDecimal(340.00)),
         maintenanceAndAlimonyPaid = Some(BigDecimal(2000.30)),
-        totalTaxableTransitionProfit = None,
+        totalTaxableTransitionProfit = BigDecimal(2_500),
         winterFuelPayments = None,
         marriageAllowanceTransferDetails = Some(
           MarriageAllowanceTransferDetails(
@@ -197,9 +187,9 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         basicRateDifferenceTaxCharged = Some(BigDecimal(300.00)),
         pensionSavingsTaxCharges = Some(
           PensionSavingsTaxCharges(
-            totalPensionSavingsCharges = Some(BigDecimal(4100.24)),
-            totalTaxPaid = Some(BigDecimal(1400.00)),
-            grossPensionCharges = Some(BigDecimal(5000.00))
+            totalPensionSavingsCharges = BigDecimal(4100.24),
+            totalTaxPaid = BigDecimal(1400.00),
+            grossPensionCharges = BigDecimal(5000.00)
           )
         ),
         statePensionLumpSum = Some(
@@ -277,22 +267,19 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         ),
         residentialProperty = Some(
           ResidentialProperty(
-            cgtTaxBands = Some(
-              Seq(
+            cgtTaxBands = Seq(
                 CgtTaxBands(
                   name = "lowerRate",
                   rate = BigDecimal(20),
                   income = BigDecimal(5000.99),
                   taxAmount = BigDecimal(1700.20)
                 )
-              )
             )
           )
         ),
         otherGains = Some(
           OtherGains(
-            Some(
-              Seq(
+            Seq(
                 CgtTaxBands(
                   name = "lowerRate",
                   rate = BigDecimal(20),
@@ -300,7 +287,6 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
                   taxAmount = BigDecimal(615.10)
                 )
               )
-            )
           )
         ),
         taxableCapitalGains = Some(BigDecimal(1100.20)),
@@ -317,7 +303,8 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         incomeTaxAndNics2AndNics4AndCgtDue = Some(BigDecimal(400.00)),
         incomeTaxAndCgtDue = Some(BigDecimal(1200.00)),
         totalTaxAndNationalInsuranceContributionsDue = Some(BigDecimal(2500.30)),
-        totalTaxDue = Some(BigDecimal(19300.30))
+        totalTaxDue = Some(BigDecimal(19300.30)),
+        taxPaidOther = None
       )
     ),
     messages = Some(
