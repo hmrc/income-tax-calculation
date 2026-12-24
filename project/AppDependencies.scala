@@ -21,8 +21,8 @@ object AppDependencies {
   private val bootstrapPlay30Version = "10.10.0"
   private val mongoPlay30Version = "2.15.0"
   private val scalaTestVersion = "3.2.20"
-  private val jacksonModuleScalaVersion = "2.21.3"
-  private val wiremockVersion = "3.0.1"
+  private val jacksonModuleScalaVersion = "2.21.10"
+  private val wiremockVersion = "3.8.0"
 
   val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"                  %% "bootstrap-backend-play-30"  % bootstrapPlay30Version,
