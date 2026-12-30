@@ -22,6 +22,7 @@ enum CalculationReasonType(val name: String):
   case CustomerRequest extends CalculationReasonType("customerRequest")
   case Class2NICEvent extends CalculationReasonType("class2NICEvent")
   case HMRCRevenueAmendment extends CalculationReasonType("HMRCrevenueAmendment")
+  case HMRCmanualCorrection extends CalculationReasonType("HMRCmanualCorrection")
   case NewAnnualAdjustmentEvent extends CalculationReasonType("newAnnualAdjustmentEvent")
   case OperatorRequest extends CalculationReasonType("operatorRequest")
   case UpdatedAnnualAdjustmentEvent extends CalculationReasonType("updatedAnnualAdjustmentEvent")
