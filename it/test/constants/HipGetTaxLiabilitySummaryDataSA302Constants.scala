@@ -56,7 +56,7 @@ object HipGetTaxLiabilitySummaryDataSA302Constants {
         otherIncome = Some(BigDecimal(3500.00)),
         redundancyLumpSumsAndCompensation = Some(BigDecimal(12000.00)),
         totalIncomeReceived = 65000,
-        totalTaxableTransitionProfit = BigDecimal(2_500),
+        totalTaxableTransitionProfit = Some(2_500),
         paymentsToRetirementAnnuityContract = Some(BigDecimal(400.00)),
         incomeTaxRelief = Some(12500),
         capitalGainLosses = Some(4000),
