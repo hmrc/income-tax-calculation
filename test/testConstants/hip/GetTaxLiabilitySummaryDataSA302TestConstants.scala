@@ -151,7 +151,7 @@ object GetTaxLiabilitySummaryDataSA302TestConstants {
         seedEnterpriseInvestmentSchemeRelief = Some(BigDecimal(1200.10)),
         communityInvestmentTaxRelief = Some(BigDecimal(340.00)),
         maintenanceAndAlimonyPaid = Some(BigDecimal(2000.30)),
-        totalTaxableTransitionProfit = BigDecimal(2_500),
+        totalTaxableTransitionProfit = Some(2_500),
         winterFuelPayments = None,
         marriageAllowanceTransferDetails = Some(
           MarriageAllowanceTransferDetails(
