@@ -242,7 +242,7 @@ object ReliefForFinanceCosts {
   given format: OFormat[ReliefForFinanceCosts] = Json.format[ReliefForFinanceCosts]
 }
 
-case class ReliefForLoanInterestFromInvestments(amount: BigDecimal, rate: Float, loanInterestFromInvestmentsRelief: BigDecimal)
+case class ReliefForLoanInterestFromInvestments(amount: BigDecimal, rate: BigDecimal, loanInterestFromInvestmentsRelief: BigDecimal)
 
 object ReliefForLoanInterestFromInvestments {
   given format: OFormat[ReliefForLoanInterestFromInvestments] = Json.format[ReliefForLoanInterestFromInvestments]
@@ -319,7 +319,7 @@ object StudentLoanRepayments {
   given format: OFormat[StudentLoanRepayments] = Json.format[StudentLoanRepayments]
 }
 
-case class AnnuityAndRoyaltyPayments (amount: BigDecimal, rate: Float, taxDueOnAnnuityAndRoyaltyPayments: BigDecimal)
+case class AnnuityAndRoyaltyPayments (amount: BigDecimal, rate: BigDecimal, taxDueOnAnnuityAndRoyaltyPayments: BigDecimal)
 
 object AnnuityAndRoyaltyPayments {
   given format: OFormat[AnnuityAndRoyaltyPayments] = Json.format[AnnuityAndRoyaltyPayments]
